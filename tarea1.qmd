@@ -1,0 +1,113 @@
+---
+title: ""
+format:
+  html:
+    theme: none
+    self-contained: true
+    header-includes: |
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: 30px auto; padding: 0 20px; color: #333; line-height: 1.6; background-color: #fff; }
+        h1 { color: #2e6b2e; font-size: 1.6em; border-bottom: 2px solid #2e6b2e; padding-bottom: 8px; margin-bottom: 8px; margin-top: 0; }
+        h2 { color: #2e6b2e; font-size: 1.2em; margin-top: 20px; margin-bottom: 4px; }
+        h3 { color: #2e6b2e; font-size: 1em; margin-top: 12px; margin-bottom: 4px; font-weight: bold; }
+        p { margin: 6px 0; }
+        blockquote { border-left: 3px solid #2e6b2e; margin: 10px 0; padding: 8px 15px; background-color: #f5f5f5; font-style: italic; }
+        table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.9em; }
+        th { background-color: #2e6b2e; color: white; padding: 8px 10px; text-align: left; }
+        td { padding: 7px 10px; border: 1px solid #ccc; text-align: center; }
+        td.loc { text-align: left; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        tr.total { background-color: #2e6b2e; color: white; font-weight: bold; }
+        tr.total td { color: white; border-color: #2e6b2e; }
+        img { width: 100%; margin: 6px 0; border: 1px solid #ddd; }
+        .fuente { font-size: 0.8em; color: #888; margin-top: 2px; margin-bottom: 8px; }
+        .nota { background-color: #f9f9f9; border: 1px solid #ddd; padding: 10px 15px; margin: 10px 0; font-size: 0.95em; }
+        .referencias p { padding-left: 2em; text-indent: -2em; }
+      </style>
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE, warning=FALSE, message=FALSE)
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(dplyr, knitr, here)
+source(here::here("files/tablas_maullin.R"))
+```
+
+<h1>Vulnerabilidad Territorial en Asentamientos Irregulares de Humedales Periurbanos de Maullín</h1>
+
+<p><strong>Autor:</strong> Tabita Garrido &nbsp;|&nbsp; <strong>Fuentes:</strong> CPV 2024 (INE) / DGA-PERHC Maullín 2025</p>
+
+<h2>1. Introducción</h2>
+
+<p>La comuna de Maullín, en la Región de Los Lagos, presenta asentamientos humanos irregulares ubicados en zonas periurbanas con humedales activos, influencia mareal y sin instrumentos de planificación territorial. Esto genera un problema socioterritorial complejo: las personas que viven en estos sectores no cuentan con servicios básicos conectados a red pública y están expuestas a riesgos de inundación sin protocolos de evacuación.</p>
+
+<p>Este trabajo presenta el Protocolo IPO para analizar la vulnerabilidad territorial de 7 localidades del entorno de humedales en Maullín, usando datos del Censo de Población y Vivienda 2024 (INE) y el informe DGA-PERHC Maullín 2025.</p>
+
+<h2>2. Protocolo IPO</h2>
+
+<h3>2.1 Planteamiento del Problema e Hipótesis</h3>
+
+<p><strong>Problema:</strong> Los asentamientos irregulares en humedales periurbanos de Maullín no tienen saneamiento básico, presentan alta vulnerabilidad social y no están incorporados en los instrumentos de planificación comunal. Esto genera contaminación hídrica sobre los humedales y expone a población vulnerable a riesgos sin cobertura institucional.</p>
+
+<blockquote>¿Cuál es el nivel de vulnerabilidad territorial de los asentamientos irregulares en el entorno de humedales periurbanos de Maullín, medido a través de indicadores de saneamiento, vivienda precaria y vulnerabilidad social, según el CPV 2024?</blockquote>
+
+<p><strong>Hipótesis:</strong> Las localidades con mayor déficit de saneamiento básico (fosa séptica + pozo) presentan al mismo tiempo mayor proporción de población vulnerable (adultos mayores y personas con discapacidad), lo que configura una vulnerabilidad territorial acumulada no abordada por la planificación comunal.</p>
+
+<h3>Variables utilizadas</h3>
+
+```{r tabla-variables}
+tabla_variables
+```
+
+<h3>2.2 Metodología</h3>
+
+<p>Se usó un enfoque cuantitativo descriptivo. Los datos del CPV 2024 se procesaron en R con los paquetes ggplot2, dplyr y tidyr. Se calcularon porcentajes por localidad sobre el total de viviendas (n_vp) y personas (n_per), se compararon con el promedio comunal MIDESO (20,3%) y se visualizaron con gráficos de barras agrupadas. El mapa territorial se trabajará en QGIS con el shapefile de manzanas censales (EPSG:32718).</p>
+
+<h3>2.3 Resultados Esperados</h3>
+
+<p>Se espera mostrar que las localidades con más déficit de saneamiento también tienen más población adulta mayor y con discapacidad. Esto sirve para argumentar la necesidad de incorporar estas localidades en el PRC y PLADECO de Maullín, y para diseñar protocolos de emergencia diferenciados por localidad.</p>
+
+<h2>3. Árbol de Problemas</h2>
+
+<img src="arbol_problemas_maullin.png" alt="Árbol de problemas Maullín">
+
+<h2>4. Resultados</h2>
+
+<h3>Tabla 1. Vivienda y saneamiento por localidad</h3>
+
+```{r tabla-saneamiento}
+tabla1
+```
+
+<p class="fuente">Fuente: CPV 2024 (INE) / DGA-PERHC Maullín 2025. % sobre total de viviendas particulares (n_vp).</p>
+
+<h3>Figura 1. Vivienda y saneamiento por localidad</h3>
+
+<img src="figura1_saneamiento.png" alt="Figura 1. Vivienda y saneamiento por localidad">
+<p class="fuente">Fuente: CPV 2024 / DGA-PERHC Maullín 2025.</p>
+
+<h3>Tabla 2. Vulnerabilidad social por localidad</h3>
+
+```{r tabla-vulnerabilidad}
+tabla2
+```
+
+<p class="fuente">Fuente: CPV 2024 (INE) / DGA-PERHC Maullín 2025. % sobre total de personas (n_per). Promedio comunal MIDESO: 20,3%.</p>
+
+<h3>Figura 2. Vulnerabilidad social por localidad</h3>
+
+<img src="figura2_vulnerabilidad.png" alt="Figura 2. Vulnerabilidad social por localidad">
+<p class="fuente">Fuente: CPV 2024 / DGA-PERHC Maullín 2025. Línea roja: promedio comunal MIDESO (20,3%).</p>
+
+<h2>5. Conclusión</h2>
+
+<p>Los datos del CPV 2024 muestran que las 7 localidades analizadas no tienen acceso a servicios básicos de red pública. El 31% de las viviendas usa fosa séptica y el 25% se abastece de pozo, lo que genera riesgo de contaminación cruzada y presión directa sobre los humedales. A esto se suma que el 36% de la población tiene 60 años o más y el 18% tiene alguna discapacidad, superando en todas las localidades el promedio comunal del 20,3% (MIDESO). Todo esto confirma una vulnerabilidad territorial acumulada que no está siendo abordada por los instrumentos de planificación de Maullín.</p>
+
+<h2>6. Referencias</h2>
+
+<div class="referencias">
+<p>Dirección General de Aguas. (2025). <em>Plan Estratégico de Recursos Hídricos en Cuencas — Maullín 2025</em>. DGA-MOP.</p>
+<p>Instituto Nacional de Estadísticas. (2024). <em>Censo de Población y Vivienda 2024</em>. INE Chile. <a href="https://www.ine.gob.cl/estadisticas/sociales/censos-de-poblacion-y-vivienda/censo-de-poblacion-y-vivienda">https://www.ine.gob.cl/estadisticas/sociales/censos-de-poblacion-y-vivienda/censo-de-poblacion-y-vivienda</a></p>
+<p>Ministerio de Desarrollo Social y Familia. (2024). <em>Índice de Vulnerabilidad por Comuna</em>. MIDESO.</p>
+<p>Ministerio de Vivienda y Urbanismo. (2022). <em>Sistema de Indicadores y Estándares de Desarrollo Urbano (SIEDU)</em>. MINVU.</p>
+</div>
